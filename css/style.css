@@ -346,3 +346,36 @@ nav{background:var(--paper);gap:28px;border-top:1px solid #d9dfd5;border-bottom:
   .card, .card a::after, .button, .category-strip a, nav a { transition:none; }
   .card:hover, .button:hover, .card:hover a::after { transform:none; }
 }
+
+/* Okinawa photographs, hosted locally; see homepage photo credits. */
+.hero {
+  background-color:var(--forest);
+  background-image:linear-gradient(90deg,rgba(14,48,40,.84),rgba(14,48,40,.24)),url('../images/okinawa-sea.jpg');
+  background-position:center;
+  background-size:cover;
+}
+#camp, #ranking { --category-photo:url('../images/okinawa-garden.jpg'); }
+#camera, #events, #daily-articles { --category-photo:url('../images/okinawa-sea.jpg'); }
+.hero ~ .container > .section:not(#bike) {
+  background-color:var(--category-paper,#f1eee4);
+  background-image:linear-gradient(110deg,rgba(247,244,236,.93),rgba(247,244,236,.72)),var(--category-photo);
+  background-size:cover;
+  background-position:center;
+}
+.hero ~ .container > #camp {
+  background-image:linear-gradient(110deg,rgba(232,238,229,.94),rgba(232,238,229,.70)),var(--category-photo);
+}
+.hero ~ .container > #camera {
+  background-image:linear-gradient(110deg,rgba(230,239,238,.94),rgba(230,239,238,.68)),var(--category-photo);
+}
+.hero ~ .container > #events {
+  background-image:linear-gradient(110deg,rgba(242,232,225,.95),rgba(242,232,225,.75)),var(--category-photo);
+}
+.hero ~ .container > #ranking {
+  background-image:linear-gradient(110deg,rgba(240,233,219,.95),rgba(240,233,219,.78)),var(--category-photo);
+}
+.photo-credits { max-width:760px; margin:20px auto 0; padding:0 16px; font-size:11px; line-height:1.8; }
+.photo-credits a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:700px) {
+  .hero { background-image:linear-gradient(90deg,rgba(14,48,40,.82),rgba(14,48,40,.50)),url('../images/okinawa-sea.jpg'); background-position:58% center; }
+}
