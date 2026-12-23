@@ -37,3 +37,27 @@ if (eventArea) {
       eventArea.textContent = "イベント情報を読み込めませんでした。時間をおいて再度お試しください。";
     });
 }
+
+
+// Content stays visible even without JavaScript or IntersectionObserver.
+(() => {
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const sections = document.querySelectorAll(".hero ~ .container > .section:not(#bike)");
+  if (!sections.length || !("IntersectionObserver" in window)) return;
+  let observer;
+  const reset = () => {
+    if (observer) observer.disconnect();
+    sections.forEach(section => section.classList.remove("island-arriving"));
+    if (motion.matches) return;
+    observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("island-arriving");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold:0, rootMargin:"0px 0px -32px 0px" });
+    sections.forEach(section => observer.observe(section));
+  };
+  reset();
+  if (motion.addEventListener) motion.addEventListener("change", reset);
+})();

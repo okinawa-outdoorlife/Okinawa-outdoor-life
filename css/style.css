@@ -281,3 +281,68 @@ nav{background:var(--paper);gap:28px;border-top:1px solid #d9dfd5;border-bottom:
 .container{padding-top:60px}.section h2{border:0;padding:0;font-size:27px;letter-spacing:1px;margin-bottom:20px}.section-intro{color:#66766d;margin-bottom:24px;font-size:14px}.section{scroll-margin-top:100px}.card{border:1px solid #dbe1d7;box-shadow:none;border-radius:6px}.card a{font-weight:500;padding:20px 24px}.card:hover{transform:translateY(-2px);border-color:#7b9b85;box-shadow:0 6px 20px #183f360a}.card a:after{content:' →';color:#7a9587}.section>p>a{display:inline-block;color:var(--forest);padding:16px 0;font-weight:700}#bike{display:none}footer{background:var(--forest);color:#f7f4ec}footer strong{letter-spacing:3px}footer p{font-size:13px;margin:12px}.skip{position:absolute;left:10px;top:-80px;background:white;padding:12px;z-index:200}.skip:focus{top:10px}a:focus-visible{outline:3px solid #b47830;outline-offset:4px}
 @media(min-width:900px){#camp,#camera,#ranking{display:grid;grid-template-columns:1fr 1fr;gap:16px}#camp h2,#camera h2,#ranking h2{grid-column:1/-1}.card+.card{margin-top:12px}#camp .card,#camera .card,#ranking .card{margin:0}}
 @media(max-width:700px){.site-header{padding:20px 16px}.tagline{display:none}.brand{font-size:19px}nav{gap:2px;padding:6px}nav a{font-size:12px;padding:4px 8px}.hero{margin:12px;min-height:490px;padding:36px 24px;background-position:60% center}.hero h1{font-size:36px}.hero p{font-size:13px}.hero-caption{left:24px;right:auto}.category-strip{margin:0 16px;grid-template-columns:1fr}.category-strip a{padding:16px 4px;border-right:0;border-bottom:1px solid #d9dfd5}.category-strip span{display:inline;margin-left:12px}.container{padding-top:36px}.section{margin-bottom:44px}.section h2{font-size:23px}.card a{padding:18px}.hero .eyebrow{font-size:9px}}
+
+/* Category landscapes: keep the island palette and readable white cards. */
+.hero ~ .container > .section:not(#bike) {
+  position:relative;
+  isolation:isolate;
+  padding:40px;
+  border:1px solid #dbe1d7;
+  border-radius:24px 24px 56px 24px;
+  background:var(--category-paper, #f1eee4);
+}
+.hero ~ .container > .section::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  top:0; right:0;
+  width:min(55%,320px); height:160px;
+  border-radius:0 24px 0 100%;
+  background:radial-gradient(ellipse at top right, var(--category-glow, #e5ddc7), transparent 72%);
+}
+#camp { --category-paper:#e8eee5; --category-glow:#b6cbb3; }
+#camera { --category-paper:#e6efee; --category-glow:#a8c9c5; }
+#ranking { --category-paper:#f0e9db; --category-glow:#dcc493; }
+#events { --category-paper:#f2e8e1; --category-glow:#dfb8a4; }
+.hero ~ .container .section h2 { color:var(--forest); }
+.hero ~ .container .card { background:#fffefa; }
+.hero ~ .container .section > .card:last-of-type { margin-bottom:0; }
+.category-strip a { transition:background-color .25s ease; }
+.category-strip a:nth-child(1):hover { background:#e8eee5; }
+.category-strip a:nth-child(2):hover { background:#e6efee; }
+.category-strip a:nth-child(3):hover { background:#f0e9db; }
+.button { transition:background-color .25s ease, transform .25s ease; }
+.button:hover { background:#f3d49f; }
+.card { transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.card:focus-within { border-color:#7b9b85; }
+.card a::after { display:inline-block; transition:transform .25s ease; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .button:hover { transform:translateY(-2px); }
+  .card:hover a::after { transform:translateX(4px); }
+}
+@keyframes island-arrive {
+  from { opacity:.65; transform:translateY(14px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html { scroll-behavior:smooth; }
+  .hero-copy { animation:island-arrive .7s ease-out both; }
+  .island-arriving { animation:island-arrive .55s ease-out; }
+}
+@media (max-width:700px) {
+  .hero ~ .container > .section:not(#bike) {
+    padding:26px 18px;
+    border-radius:18px 18px 36px 18px;
+    margin-bottom:28px;
+    scroll-margin-top:130px;
+  }
+  .hero ~ .container .section h2 { font-size:clamp(20px,5.5vw,23px); }
+  .hero ~ .container .card a { padding:16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .hero-copy, .island-arriving { animation:none; }
+  .card, .card a::after, .button, .category-strip a, nav a { transition:none; }
+  .card:hover, .button:hover, .card:hover a::after { transform:none; }
+}
