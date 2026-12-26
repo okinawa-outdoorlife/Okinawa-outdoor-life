@@ -1,3 +1,4 @@
+from article_layout import render_article
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from html import escape
@@ -186,7 +187,10 @@ Path("daily").mkdir(exist_ok=True)
 
 filename = f"daily/{today}.html"
 
+html = render_article(html, filename)
+
 with open(filename, "w", encoding="utf-8") as f:
     f.write(html)
 
 print("created:", filename)
+

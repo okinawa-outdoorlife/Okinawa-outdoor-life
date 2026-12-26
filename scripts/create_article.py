@@ -1,3 +1,4 @@
+from article_layout import render_article
 from datetime import datetime
 from pathlib import Path
 
@@ -92,6 +93,6 @@ h1 {{
 
 
 # 保存
-article_file.write_text(html, encoding="utf-8")
+article_file.write_text(render_article(html, article_file), encoding="utf-8")
 
 print(f"作成しました: {article_file}")
